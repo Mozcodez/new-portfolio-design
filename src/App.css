@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --coral:        #E8614A;
+  --coral-light:  #FBF0ED;
+  --coral-mid:    #F5C4B0;
+  --coral-dark:   #B84530;
+  --cream:        #FDFAF8;
+  --white:        #FFFFFF;
+  --ink:          #1A1410;
+  --ink2:         #4A3F38;
+  --ink3:         #8A7A72;
+  --border:       #EDE8E4;
+  --serif:        'Cormorant Garamond', serif;
+  --sans:         'DM Sans', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── Shared utility classes ── */
+.sec-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 1rem;
+}
+
+.sec-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.sec-title em {
+  font-style: italic;
+  color: var(--coral);
+}
+
+.sec-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+section {
+  padding: 100px 6vw;
+}
+
+/* ── Shared placeholder style ── */
+.img-placeholder {
+  background: var(--coral-light);
+  border: 1px solid var(--coral-mid);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.img-placeholder::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--coral-mid);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.img-placeholder::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: -30px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: var(--coral-mid);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.ph-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--coral-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.ph-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--coral-dark);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.ph-label {
+  font-size: 0.75rem;
+  color: var(--coral-dark);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+/* ── Shared buttons ── */
+.btn-primary {
+  display: inline-block;
+  background: var(--coral);
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover {
+  background: var(--coral-dark);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-block;
+  background: transparent;
+  color: var(--ink);
+  padding: 0.8rem 2rem;
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  /* Service items */
+  .service-item a:active {
+    color: var(--coral);
+  }
+
+  .service-item a:active .si-arrow {
+    transform: rotate(-45deg);
+    color: var(--coral);
+  }
+
+  /* Social list in contact */
+  .social-list a:active {
+    color: var(--coral);
+  }
+
+  .social-list a:active .social-arrow {
+    transform: rotate(-45deg);
+    color: var(--coral);
+  }
+
+  /* Nav links */
+  .mobile-menu a:active {
+    color: var(--coral);
+  }
+
+  /* Buttons */
+  .btn-primary:active {
+    background: var(--coral-dark);
+  }
+
+  .btn-ghost:active {
+    border-color: var(--coral);
+    color: var(--coral);
+  }
+
+  /* Footer socials */
+  .footer-socials a:active {
+    border-color: var(--coral);
+    color: #fff;
+    background: var(--coral);
+  }
+
+  /* Footer links */
+  .footer-col ul a:active {
+    color: var(--coral);
+  }
+
+  /* Testimonial cards */
+  .testi-card:active {
+    border-color: var(--coral-mid);
+  }
+
+  /* Brand items */
+  .brand-item:active {
+    background: var(--coral-light);
+  }
+
+  /* Nav CTA */
+  .nav-cta:active {
+    background: var(--coral-dark) !important;
+  }
+
+  /* Hero image — show color on tap */
+  .hero-img-stack:active .hero-photo-color {
+    opacity: 1;
+  }
+}
